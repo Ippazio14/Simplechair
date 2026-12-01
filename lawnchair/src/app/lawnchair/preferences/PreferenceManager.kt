@@ -137,6 +137,8 @@ class PreferenceManager private constructor(private val context: Context) :
     }
 
     init {
+        // Keep the App Drawer on its default grid layout; the alternative Caddy layout is removed.
+        if (!drawerList.get()) drawerList.set(true)
         sp.registerOnSharedPreferenceChangeListener(this)
         migratePrefs(CURRENT_VERSION) { oldVersion ->
             if (oldVersion < 2) {
