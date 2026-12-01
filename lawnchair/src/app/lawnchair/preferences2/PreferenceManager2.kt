@@ -40,9 +40,6 @@ import app.lawnchair.preferences.PreferenceManager as LawnchairPreferenceManager
 import app.lawnchair.qsb.providers.QsbSearchProvider
 import app.lawnchair.search.algorithms.LawnchairSearchAlgorithm
 import app.lawnchair.search.algorithms.engine.provider.web.WebSearchProvider
-import app.lawnchair.smartspace.model.SmartspaceCalendar
-import app.lawnchair.smartspace.model.SmartspaceMode
-import app.lawnchair.smartspace.model.SmartspaceTimeFormat
 import app.lawnchair.theme.color.ColorMode
 import app.lawnchair.theme.color.ColorOption
 import app.lawnchair.theme.color.ColorStyle
@@ -345,11 +342,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
         },
     )
 
-    val enableSmartspaceCalendarSelection = preference(
-        key = booleanPreferencesKey(name = "enable_smartspace_calendar_selection"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_smartspace_calendar_selection),
-    )
-
     val autoShowKeyboardInDrawer = preference(
         key = booleanPreferencesKey(name = "auto_show_keyboard_in_drawer"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_auto_show_keyboard_in_drawer),
@@ -519,12 +511,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
         defaultValue = resourceProvider.getInt(R.dimen.config_default_recent_max_result_count),
     )
 
-    val enableSmartspace = preference(
-        key = booleanPreferencesKey(name = "enable_smartspace"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_smartspace),
-        onSet = { reloadHelper.restart() },
-    )
-
     val enableDotPagination = preference(
         key = booleanPreferencesKey(name = "enable_dot_pagination"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_enable_dot_pagination),
@@ -567,59 +553,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
             reloadHelper.reloadTaskbar()
             reloadHelper.recreate()
         },
-    )
-
-    val smartspaceMode = preference(
-        key = stringPreferencesKey("smartspace_mode"),
-        defaultValue = SmartspaceMode.fromString(context.getString(R.string.config_default_smartspace_mode)),
-        parse = { SmartspaceMode.fromString(it) },
-        save = { it.toString() },
-        onSet = { reloadHelper.recreate() },
-    )
-
-    val smartspaceAagWidget = preference(
-        key = booleanPreferencesKey("enable_smartspace_aag_widget"),
-        defaultValue = true,
-    )
-
-    val smartspaceBatteryStatus = preference(
-        key = booleanPreferencesKey("enable_smartspace_battery_status"),
-        defaultValue = true,
-    )
-
-    val smartspaceNowPlaying = preference(
-        key = booleanPreferencesKey("enable_smartspace_now_playing"),
-        defaultValue = true,
-    )
-
-    val smartspaceShowDate = preference(
-        key = booleanPreferencesKey("smartspace_show_date"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_smartspace_show_date),
-    )
-
-    val smartspaceShowTime = preference(
-        key = booleanPreferencesKey("smartspace_show_time"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_smartspace_show_time),
-    )
-
-    val smartspaceTimeFormat = preference(
-        key = stringPreferencesKey("smartspace_time_format"),
-        defaultValue = SmartspaceTimeFormat.fromString(context.getString(R.string.config_default_smartspace_time_format)),
-        parse = { SmartspaceTimeFormat.fromString(it) },
-        save = { it.toString() },
-    )
-
-    val smartspaceCalendar = preference(
-        key = stringPreferencesKey(name = "smartspace_calendar"),
-        defaultValue = SmartspaceCalendar.fromString(context.getString(R.string.config_default_smart_space_calendar)),
-        parse = { SmartspaceCalendar.fromString(it) },
-        save = { it.toString() },
-    )
-
-    val smartspacerMaxCount = preference(
-        key = intPreferencesKey(name = "smartspace_max_count"),
-        defaultValue = 5,
-        onSet = { reloadHelper.recreate() },
     )
 
     val deckLayout = preference(

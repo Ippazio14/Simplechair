@@ -39,7 +39,6 @@
     <uses-permission android:name="android.permission.SUSPEND_APPS" tools:ignore="ProtectedPermissions" />
 
     <!--override minSdk declared in it-->
-    <uses-sdk tools:overrideLibrary="com.kieronquinn.app.smartspacer.sdk" />
 
     <permission
         android:name="${packageName}.permission.READ_SETTINGS"
