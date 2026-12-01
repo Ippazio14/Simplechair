@@ -32,7 +32,6 @@ fun DebugMenuPreferences(
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
     val liveInfoManager = liveInformationManager()
-    val flags = remember { prefs.debugFlags }
     val flags2 = remember { prefs2.debugFlags }
     val textFlags = remember { prefs2.textFlags }
     val navController = LocalNavController.current
@@ -72,12 +71,6 @@ fun DebugMenuPreferences(
                     SwitchPreference(
                         adapter = it.getAdapter(),
                         label = it.key.name,
-                    )
-                }
-                flags.forEach {
-                    SwitchPreference(
-                        adapter = it.getAdapter(),
-                        label = it.key,
                     )
                 }
                 textFlags.forEach {
