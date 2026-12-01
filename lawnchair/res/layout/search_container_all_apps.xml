@@ -19,7 +19,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/search_container_all_apps"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/search_box_container_height"
+    android:layout_height="0dp"\n    android:visibility="gone"
     android:clickable="true"
     android:focusable="true">
     <FrameLayout
