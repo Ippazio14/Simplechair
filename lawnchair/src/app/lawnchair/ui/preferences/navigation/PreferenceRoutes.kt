@@ -88,9 +88,6 @@ data object GeneralCustomIconShapeCreator : PreferenceRoute
 @Serializable
 data object HomeScreenGrid : PreferenceRoute
 
-@Serializable
-data object HomeScreenPopupEditor : PreferenceRoute
-
 // Dock section routes
 @Serializable
 data object DockSearchProvider : PreferenceRoute

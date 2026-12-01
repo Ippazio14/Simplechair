@@ -46,12 +46,9 @@ import app.lawnchair.smartspace.model.SmartspaceTimeFormat
 import app.lawnchair.theme.color.ColorMode
 import app.lawnchair.theme.color.ColorOption
 import app.lawnchair.theme.color.ColorStyle
-import app.lawnchair.ui.popup.LauncherOptionsPopup
-import app.lawnchair.ui.popup.toOptionOrderString
 import app.lawnchair.ui.preferences.components.HiddenAppsInSearch
 import app.lawnchair.ui.preferences.data.liveinfo.LiveInformationManager
 import app.lawnchair.util.kotlinxJson
-import app.lawnchair.views.overlay.FullScreenOverlayMode
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.INDEX_DEFAULT
 import com.android.launcher3.LauncherAppState
@@ -294,42 +291,13 @@ class PreferenceManager2 private constructor(private val context: Context) :
     )
 
     val showTopShadow = preference(
-        key = booleanPreferencesKey(name = "show_top_shadow"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_show_top_shadow),
+        key = booleanPreferencesKey(name = "show_top_shadow_fixed"),
+        defaultValue = true,
     )
 
     val lockHomeScreen = preference(
         key = booleanPreferencesKey(name = "lock_home_screen"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_lock_home_screen),
-    )
-
-    val legacyPopupOptionsMigrated = preference(
-        key = booleanPreferencesKey(name = "legacy_popup_options_migrated"),
-        defaultValue = false,
-    )
-
-    val launcherPopupOrder = preference(
-        key = stringPreferencesKey(name = "launcher_popup_order"),
-        defaultValue = LauncherOptionsPopup.DEFAULT_ORDER.toOptionOrderString(),
-        onSet = { reloadHelper.reloadGrid() },
-    )
-
-    val lockHomeScreenButtonOnPopUp = preference(
-        key = booleanPreferencesKey(name = "lock_home_screen_on_popup"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_lock_home_screen_on_popup),
-        onSet = { reloadHelper.reloadGrid() },
-    )
-
-    val editHomeScreenButtonOnPopUp = preference(
-        key = booleanPreferencesKey(name = "edit_home_screen_on_popup"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_edit_home_screen_on_popup),
-        onSet = { reloadHelper.reloadGrid() },
-    )
-
-    val showSystemSettingsEntryOnPopUp = preference(
-        key = booleanPreferencesKey(name = "show_system_settings_entry_on_popup"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_show_system_settings_entry_on_popup),
-        onSet = { reloadHelper.reloadGrid() },
     )
 
     val hideAppDrawerSearchBar = preference(
@@ -390,7 +358,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
     val workspaceTextColor = preference(
         key = stringPreferencesKey(name = "workspace_text_color"),
         defaultValue = ColorMode.AUTO,
-        parse = { ColorMode.fromString(it) ?: ColorMode.AUTO },
+        parse = { ColorMode.AUTO },
         save = { it.toString() },
         onSet = { reloadHelper.recreate() },
     )
@@ -484,14 +452,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
         defaultValue = context.resources.getBoolean(R.bool.config_default_enable_fuzzy_search),
     )
 
-    val closingAppOverlay = preference(
-        key = stringPreferencesKey(name = "closing_app_overlay"),
-        defaultValue = FullScreenOverlayMode.fromValue(context.resources.getString(R.string.config_default_overlay)),
-        parse = { FullScreenOverlayMode.fromValue(it) },
-        save = { it.value },
-        onSet = { reloadHelper.reloadGrid() },
-    )
-
     val matchHotseatQsbStyle = preference(
         key = booleanPreferencesKey(name = "use_drawer_search_icon"),
         defaultValue = false,
@@ -583,11 +543,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
         onSet = { reloadHelper.recreate() },
     )
 
-    val enableFeed = preference(
-        key = booleanPreferencesKey(name = "enable_feed"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_feed),
-    )
-
     val showComponentNames = preference(
         key = booleanPreferencesKey(name = "show_component_names"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_show_component_names),
@@ -670,12 +625,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
     val smartspacerMaxCount = preference(
         key = intPreferencesKey(name = "smartspace_max_count"),
         defaultValue = 5,
-        onSet = { reloadHelper.recreate() },
-    )
-
-    val wallpaperDepthEffect = preference(
-        key = booleanPreferencesKey(name = "enable_wallpaper_depth_effect"),
-        defaultValue = true,
         onSet = { reloadHelper.recreate() },
     )
 
