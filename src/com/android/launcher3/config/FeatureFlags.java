@@ -26,6 +26,9 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.launcher3.Utilities;
 
+import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
+import app.lawnchair.preferences2.PreferenceManager2;
+
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.Flags;
 
