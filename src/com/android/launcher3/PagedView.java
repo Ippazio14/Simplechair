@@ -52,7 +52,6 @@ import android.widget.ScrollView;
 
 import androidx.annotation.Nullable;
 
-import app.lawnchair.preferences2.PreferenceManager2;
 import com.android.launcher3.compat.AccessibilityManagerCompat;
 import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.pageindicators.PageIndicator;
@@ -63,7 +62,6 @@ import com.android.launcher3.util.IntSet;
 import com.android.launcher3.util.Thunk;
 import com.android.launcher3.views.ActivityContext;
 
-import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
@@ -90,7 +88,6 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
     private static final float MAX_SCROLL_PROGRESS = 1.0f;
     
     private final PreferenceManager prefs = PreferenceManager.getInstance(getContext());
-    private final PreferenceManager2 prefs2 = PreferenceManager2.getInstance(getContext());
 
     private boolean mFreeScroll = false;
 
@@ -1428,7 +1425,6 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
                     // move to the left and fling to the right will register as a fling to the right.
 
                     boolean infiniteScroll = prefs.getInfiniteScrolling().get();
-                    boolean enableFeed = PreferenceExtensionsKt.firstBlocking(prefs2.getEnableFeed());
 
                     if (((isSignificantMove && !isDeltaLeft && !isFling) ||
                             (isFling && !isVelocityLeft)) && mCurrentPage > 0) {
@@ -1442,7 +1438,7 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
 					} else if (mCurrentPage == getChildCount() - 1 && infiniteScroll) {
                         finalPage = returnToOriginalPage ? mCurrentPage : 0;
                         snapToPageWithVelocity(finalPage, velocity);
-                    } else if (mCurrentPage == 0 && infiniteScroll && !enableFeed) {
+                    } else if (mCurrentPage == 0 && infiniteScroll) {
                         finalPage = returnToOriginalPage ? mCurrentPage : getChildCount() - 1;
                         snapToPageWithVelocity(finalPage, velocity);
 	
