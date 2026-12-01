@@ -119,7 +119,6 @@ import app.lawnchair.font.FontManager;
 import app.lawnchair.icons.IconPackProvider;
 import app.lawnchair.preferences.PreferenceManager;
 import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.smartspace.provider.SmartspaceProvider;
 import app.lawnchair.theme.ThemeProvider;
 
 /**
@@ -154,7 +153,6 @@ public class LauncherPreviewRenderer extends ContextWrapper
             putBaseInstance(ThemeProvider.INSTANCE);
             putBaseInstance(IconPackProvider.INSTANCE);
             putBaseInstance(IconOverrideRepository.INSTANCE);
-            putBaseInstance(SmartspaceProvider.INSTANCE);
             putBaseInstance(DeviceProfileOverrides.INSTANCE);
             mObjectMap.put(InvariantDeviceProfile.INSTANCE, idp);
             mObjectMap.put(LauncherAppState.INSTANCE,
@@ -195,7 +193,7 @@ public class LauncherPreviewRenderer extends ContextWrapper
     private final SparseIntArray mWallpaperColorResources;
     private final SparseArray<Size> mLauncherWidgetSpanInfo;
 
-    private int mWorkspaceSearchContainer = R.layout.smartspace_container;
+    private int mWorkspaceSearchContainer = 0;
 
     public LauncherPreviewRenderer(Context context,
             InvariantDeviceProfile idp,
