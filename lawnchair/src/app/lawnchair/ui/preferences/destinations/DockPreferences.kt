@@ -16,21 +16,40 @@
 
 package app.lawnchair.ui.preferences.destinations
 
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import app.lawnchair.preferences.PreferenceManager
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.preferenceManager2
 import app.lawnchair.ui.preferences.LocalIsExpandedScreen
+import app.lawnchair.ui.preferences.components.DummyLauncherBox
+import app.lawnchair.ui.preferences.components.DummyLauncherLayout
+import app.lawnchair.ui.preferences.components.WallpaperPreview
+import app.lawnchair.ui.preferences.components.WithWallpaper
+import app.lawnchair.ui.preferences.components.clipToBottomPercentage
 import app.lawnchair.ui.preferences.components.controls.MainSwitchPreference
 import app.lawnchair.ui.preferences.components.controls.SliderPreference
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
+import app.lawnchair.ui.preferences.components.createPreviewIdp
+import app.lawnchair.ui.preferences.components.layout.DividerColumn
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
+import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
 import com.android.launcher3.R
+
 
 @Composable
 fun DockPreferences(modifier: Modifier = Modifier) {
@@ -78,4 +97,53 @@ fun GridSettings(prefs: PreferenceManager, prefs2: PreferenceManager2) {
         step = 0.1F,
         showAsPercentage = true,
     )
+}
+
+@Composable
+fun ColumnScope.DockPreferencesPreview(modifier: Modifier = Modifier) {
+    if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT) {
+        val prefs = preferenceManager()
+        val prefs2 = preferenceManager2()
+
+        val adapters = listOf(
+            prefs2.hotseatMode.getAdapter(),
+            prefs.hotseatColumns.getAdapter(),
+            prefs2.themedHotseatQsb.getAdapter(),
+            prefs.hotseatQsbCornerRadius.getAdapter(),
+            prefs.hotseatQsbAlpha.getAdapter(),
+            prefs.hotseatQsbStrokeWidth.getAdapter(),
+            prefs2.hotseatBottomFactor.getAdapter(),
+            prefs2.strokeColorStyle.getAdapter(),
+            prefs2.enableLabelInDock.getAdapter(),
+            prefs2.pageIndicatorHeightFactor.getAdapter(),
+        )
+
+        PreferenceGroupHeading(
+            heading = stringResource(id = R.string.preview_label),
+        )
+        DividerColumn(
+            modifier = modifier.padding(horizontal = 16.dp),
+        ) {
+            WithWallpaper { wallpaper ->
+                DummyLauncherBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .align(Alignment.CenterHorizontally)
+                        .clip(MaterialTheme.shapes.large)
+                        .clipToBottomPercentage(0.3f),
+                ) {
+                    WallpaperPreview(
+                        wallpaper = wallpaper,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    key(adapters.map { it.state.value }.toTypedArray()) {
+                        DummyLauncherLayout(
+                            idp = createPreviewIdp { copy(numHotseatColumns = prefs.hotseatColumns.get()) },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
