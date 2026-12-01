@@ -57,9 +57,6 @@ data object Quickstep : PreferenceRootRoute
 data object Gestures : PreferenceRootRoute
 
 @Serializable
-data object Smartspace : PreferenceRootRoute
-
-@Serializable
 data object About : PreferenceRootRoute
 
 @Serializable
@@ -105,10 +102,6 @@ data class AppDrawerAppListToFolder(val id: Int) : PreferenceRoute
 // Search section routes
 @Serializable
 data class SearchProviderPreference(val id: SearchProviderId) : PreferenceRoute
-
-// Smartspace section routes
-@Serializable
-data object SmartspaceWidget : PreferenceRoute
 
 // Gestures section routes
 @Serializable
