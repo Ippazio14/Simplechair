@@ -61,6 +61,10 @@ public class DepthController extends BaseDepthController implements StateHandler
 
     private final boolean mEnableDepth = true;
 
+    public DepthController(Launcher l) {
+        super(l);
+    }
+
     private void onLauncherDraw() {
         View view = mLauncher.getDragLayer();
         ViewRootImpl viewRootImpl = view.getViewRootImpl();
