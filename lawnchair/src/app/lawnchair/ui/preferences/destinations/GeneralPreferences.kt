@@ -36,6 +36,7 @@ import app.lawnchair.ui.preferences.components.controls.SwitchPreference
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
 import app.lawnchair.ui.preferences.navigation.GeneralIconPack
+import app.lawnchair.ui.preferences.navigation.GeneralIconShape
 import com.android.launcher3.R
 
 @Composable
@@ -65,6 +66,11 @@ fun GeneralPreferences() {
             NavigationActionPreference(
                 label = stringResource(id = R.string.icon_style_label),
                 destination = GeneralIconPack,
+                subtitle = null,
+            )
+            NavigationActionPreference(
+                label = stringResource(id = R.string.icon_shape_label),
+                destination = GeneralIconShape,
                 subtitle = null,
             )
         }
