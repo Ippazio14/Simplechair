@@ -85,7 +85,6 @@ fun AppDrawerPreferences(
                 subtitle = resources.getQuantityString(R.plurals.apps_count, hiddenApps.size, hiddenApps.size),
                 destination = AppDrawerHiddenApps,
             )
-            SearchBarPreference(SearchRoute.DRAWER_SEARCH, showLabel = false)
             SuggestionsPreference()
         }
         PreferenceGroup(heading = stringResource(R.string.style)) {
