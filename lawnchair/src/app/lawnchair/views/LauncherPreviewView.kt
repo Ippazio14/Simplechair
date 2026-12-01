@@ -100,9 +100,6 @@ class LauncherPreviewView(
         }
 
         val renderer = LauncherPreviewRenderer(inflationContext, idp, null, null)
-        if (dummySmartspace) {
-            renderer.setWorkspaceSearchContainer(R.layout.smartspace_widget_placeholder)
-        }
 
         val view = renderer.getRenderedView(dataModel, widgetProviderInfoMap)
         updateScale(view)
