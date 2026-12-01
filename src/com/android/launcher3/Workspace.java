@@ -146,10 +146,6 @@ import app.lawnchair.LawnchairApp;
 import app.lawnchair.LawnchairAppKt;
 import app.lawnchair.preferences.PreferenceManager;
 import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.smartspace.DoubleShadowTextView;
-import app.lawnchair.smartspace.SmartspaceAppWidgetProvider;
-import app.lawnchair.smartspace.model.LawnchairSmartspace;
-import app.lawnchair.smartspace.model.SmartspaceMode;
 import app.lawnchair.theme.drawable.DrawableTokens;
 import app.lawnchair.util.LawnchairUtilsKt;
 
@@ -669,36 +665,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
      * Initializes and binds the first page
      */
     public void bindAndInitFirstWorkspaceScreen() {
-        if (!FeatureFlags.topQsbOnFirstScreenEnabled(mLauncher)) {
-            return;
-        }
-
-        // Add the first page
-        CellLayout firstPage = insertNewWorkspaceScreen(Workspace.FIRST_SCREEN_ID, getChildCount());
-        // Always add a QSB on the first screen.
-        if (mFirstPagePinnedItem == null) {
-            SmartspaceMode smartspaceMode = PreferenceExtensionsKt
-                    .firstBlocking(mPreferenceManager2.getSmartspaceMode());
-            if (!smartspaceMode.isAvailable(this.mLauncher)) {
-                // The current smartspace mode is not available,
-                // setting the smartspace mode to one that is always available
-                smartspaceMode = LawnchairSmartspace.INSTANCE;
-                PreferenceExtensionsKt.setBlocking(mPreferenceManager2.getSmartspaceMode(), smartspaceMode);
-            }
-            // In transposed layout, we add the QSB in the Grid. As workspace does not touch
-            // the
-            // edges, we do not need a full width QSB.
-            mFirstPagePinnedItem = LayoutInflater.from(getContext())
-                    .inflate(smartspaceMode.getLayoutResourceId(), firstPage, false);
-        }
-
-        int cellHSpan = mLauncher.getDeviceProfile().inv.numColumns;
-        CellLayoutLayoutParams lp = new CellLayoutLayoutParams(0, 0, cellHSpan, 1);
-        lp.canReorder = false;
-        if (!firstPage.addViewToCellLayout(
-                mFirstPagePinnedItem, 0, R.id.search_container_workspace, lp, true)) {
-            Log.e(TAG, "Failed to add to item at (0, 0) to CellLayout");
-        }
+        // The Smartspace/QSB component has been removed from this launcher.
     }
 
     public void removeAllWorkspaceScreens() {
@@ -1331,27 +1298,6 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
     }
 
     private boolean isEventOverQsb(float x, float y) {
-        CellLayout target = (CellLayout) getChildAt(mCurrentPage);
-        if (target.getShortcutsAndWidgets() == null)
-            return false;
-        ShortcutAndWidgetContainer container = target.getShortcutsAndWidgets();
-        mTempFXY[0] = x;
-        mTempFXY[1] = y;
-        Utilities.mapCoordInSelfToDescendant(container, this, mTempFXY);
-        for (int i = 0; i < container.getChildCount(); i++) {
-            View child = container.getChildAt(i);
-            Object tag = child.getTag();
-            if (!(tag instanceof LauncherAppWidgetInfo))
-                continue;
-            LauncherAppWidgetInfo info = (LauncherAppWidgetInfo) tag;
-            if (!info.providerName.equals(SmartspaceAppWidgetProvider.componentName))
-                continue;
-
-            boolean isOverQsb = child.getLeft() <= mTempFXY[0] && child.getRight() >= mTempFXY[0]
-                    && child.getTop() <= mTempFXY[1] && child.getBottom() >= mTempFXY[1];
-            if (isOverQsb)
-                return true;
-        }
         return false;
     }
 
