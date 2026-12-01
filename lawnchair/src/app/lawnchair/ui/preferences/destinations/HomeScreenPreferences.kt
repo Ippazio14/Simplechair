@@ -25,19 +25,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.lawnchair.LawnchairApp
 import app.lawnchair.data.iconoverride.IconOverrideRepository
-import app.lawnchair.nexuslauncher.OverlayCallbackImpl
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.theme.color.ColorMode
 import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.FeedPreference
 import app.lawnchair.ui.preferences.components.GestureHandlerPreference
 import app.lawnchair.ui.preferences.components.HomeLayoutSettings
 import app.lawnchair.ui.preferences.components.NavigationActionPreference
-import app.lawnchair.ui.preferences.components.OverlayHandlerPreference
 import app.lawnchair.ui.preferences.components.controls.ClickablePreference
-import app.lawnchair.ui.preferences.components.controls.ListPreference
 import app.lawnchair.ui.preferences.components.controls.SliderPreference
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
 import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
@@ -47,13 +42,7 @@ import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.collectAsStateBlocking
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
-import com.android.launcher3.Utilities
 import kotlinx.coroutines.launch
-
-object HomeScreenRoutes {
-    const val GRID = "grid"
-    const val POPUP_EDITOR = "popup_editor"
-}
 
 @Composable
 fun HomeScreenPreferences(
@@ -108,41 +97,10 @@ fun HomeScreenPreferences(
                 },
             )
         }
-        PreferenceGroup(heading = stringResource(id = R.string.minus_one)) {
-            val feedAvailable = OverlayCallbackImpl.minusOneAvailable(LocalContext.current)
-            val enableFeedAdapter = prefs2.enableFeed.getAdapter()
-            SwitchPreference(
-                adapter = enableFeedAdapter,
-                label = stringResource(id = R.string.minus_one_enable),
-                description = if (feedAvailable) null else stringResource(id = R.string.minus_one_unavailable),
-                enabled = feedAvailable,
-            )
-            ExpandAndShrink(visible = feedAvailable && enableFeedAdapter.state.value) {
-                FeedPreference()
-            }
-        }
-        PreferenceGroup(heading = stringResource(R.string.style)) {
-            HomeScreenTextColorPreference()
-            OverlayHandlerPreference(
-                adapter = prefs2.closingAppOverlay.getAdapter(),
-                label = stringResource(id = R.string.app_closing_animation),
-            )
-        }
         PreferenceGroup(heading = stringResource(id = R.string.wallpaper)) {
             SwitchPreference(
                 prefs.wallpaperScrolling.getAdapter(),
                 label = stringResource(id = R.string.wallpaper_scrolling_label),
-            )
-            if (Utilities.ATLEAST_R) {
-                SwitchPreference(
-                    prefs2.wallpaperDepthEffect.getAdapter(),
-                    label = stringResource(id = R.string.wallpaper_depth_effect_label),
-                    description = stringResource(id = R.string.wallpaper_depth_effect_description),
-                )
-            }
-            SwitchPreference(
-                adapter = prefs2.showTopShadow.getAdapter(),
-                label = stringResource(id = R.string.show_sys_ui_scrim),
             )
         }
         PreferenceGroup(heading = stringResource(id = R.string.layout)) {
@@ -163,14 +121,6 @@ fun HomeScreenPreferences(
                 label = stringResource(id = R.string.show_dot_pagination_label),
                 description = stringResource(id = R.string.show_dot_pagination_description),
             )
-        }
-        PreferenceGroup(heading = stringResource(id = R.string.popup_menu)) {
-            SwitchPreference(
-                adapter = prefs2.enableMaterialUPopUp.getAdapter(),
-                label = stringResource(id = R.string.show_material_u_popup_label),
-                description = stringResource(id = R.string.show_material_u_popup_description),
-            )
-            LauncherPopupPreferenceItem()
         }
         PreferenceGroup(heading = stringResource(id = R.string.status_bar_label)) {
             val showStatusBarAdapter = prefs2.showStatusBar.getAdapter()
@@ -247,16 +197,4 @@ fun HomeScreenPreferences(
             )
         }
     }
-}
-
-@Composable
-fun HomeScreenTextColorPreference(
-    modifier: Modifier = Modifier,
-) {
-    ListPreference(
-        adapter = preferenceManager2().workspaceTextColor.getAdapter(),
-        entries = ColorMode.entries(),
-        label = stringResource(id = R.string.home_screen_text_color),
-        modifier = modifier,
-    )
 }

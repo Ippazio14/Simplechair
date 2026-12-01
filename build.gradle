@@ -142,11 +142,11 @@ final def buildCommit = providers.exec {
 final def ciBuild = System.getenv("CI") == "true"
 final def ciRef = System.getenv("GITHUB_REF") ?: ""
 final def ciRunNumber = System.getenv("GITHUB_RUN_NUMBER") ?: ""
-final def isReleaseBuild = ciBuild && (ciRef.contains("beta") || ciRef.endsWith("/1.1"))
+final def isReleaseBuild = ciBuild && (ciRef.contains("beta") || ciRef.endsWith("/1.1") || ciRef.endsWith("/1.2"))
 final def devReleaseName = ciBuild ? "Dev.(#${ciRunNumber})" : "Dev.(${buildCommit})"
 final def version = "15"
 final def releaseName = "Beta 3"
-final def versionDisplayName = ciRef.endsWith("/1.1") ? "1.1" : "${version}.${isReleaseBuild ? releaseName : devReleaseName}"
+final def versionDisplayName = ciRef.endsWith("/1.2") ? "1.2" : ciRef.endsWith("/1.1") ? "1.1" : "${version}.${isReleaseBuild ? releaseName : devReleaseName}"
 final def majorVersion = versionDisplayName.split("\\.")[0]
 
 final def quickstepMinSdk = "29"
@@ -157,7 +157,7 @@ android {
     defaultConfig {
         // Lawnchair Launcher 15.0 Beta 3
         // See CONTRIBUTING.md#versioning-scheme
-        versionCode 15_01_00_00_00
+        versionCode ciRef.endsWith("/1.2") ? 15_01_00_00_01 : 15_01_00_00_00
         versionName "${versionDisplayName}"
         buildConfigField "String", "VERSION_DISPLAY_NAME", "\"${versionDisplayName}\""
         buildConfigField "String", "MAJOR_VERSION", "\"${majorVersion}\""

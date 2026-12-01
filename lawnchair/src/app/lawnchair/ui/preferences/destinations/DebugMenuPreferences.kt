@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.datastore.preferences.core.Preferences
-import app.lawnchair.preferences.PreferenceManager
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.PreferenceManager2
@@ -33,7 +32,6 @@ fun DebugMenuPreferences(
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
     val liveInfoManager = liveInformationManager()
-    val flags = remember { prefs.debugFlags }
     val flags2 = remember { prefs2.debugFlags }
     val textFlags = remember { prefs2.textFlags }
     val navController = LocalNavController.current
@@ -75,12 +73,6 @@ fun DebugMenuPreferences(
                         label = it.key.name,
                     )
                 }
-                flags.forEach {
-                    SwitchPreference(
-                        adapter = it.getAdapter(),
-                        label = it.key,
-                    )
-                }
                 textFlags.forEach {
                     TextPreference(
                         adapter = it.getAdapter(),
@@ -93,10 +85,7 @@ fun DebugMenuPreferences(
 }
 
 private val PreferenceManager2.debugFlags: List<Preference<Boolean, Boolean, Preferences.Key<Boolean>>>
-    get() = listOf(showComponentNames, legacyPopupOptionsMigrated)
+    get() = listOf(showComponentNames)
 
 private val PreferenceManager2.textFlags: List<Preference<String, String, Preferences.Key<String>>>
-    get() = listOf(additionalFonts, launcherPopupOrder)
-
-private val PreferenceManager.debugFlags
-    get() = listOf(ignoreFeedWhitelist)
+    get() = listOf(additionalFonts)

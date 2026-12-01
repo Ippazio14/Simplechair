@@ -18,10 +18,7 @@ import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
-import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.theme.color.tokens.ColorTokens
-import app.lawnchair.views.overlay.FullScreenOverlayMode
-import com.patrykmichalik.opto.core.firstBlocking
 
 class FullScreenOverlayView @JvmOverloads constructor(
     context: Context,
@@ -195,30 +192,13 @@ fun Activity.showFullScreenOverlay(
     endView: View,
     onOverlayReady: () -> Unit,
 ) {
-    val pref2 = PreferenceManager2.getInstance(this)
-    val animationMode = pref2.closingAppOverlay.firstBlocking()
     val overlayView = FullScreenOverlayView(this)
     val targetRootView = rootView ?: window.decorView.findViewById<ViewGroup>(android.R.id.content)
 
     overlayView.pointyEndView(endView)
     targetRootView?.addView(overlayView)
 
-    when (animationMode) {
-        FullScreenOverlayMode.FADE_IN -> {
-            overlayView.animateIn(durationIn) {
-                overlayView.animateOut(durationOut, onOverlayReady)
-            }
-        }
-
-        FullScreenOverlayMode.SUCK_IN -> {
-            overlayView.suckAnimation(durationOut) {
-                onOverlayReady()
-            }
-        }
-
-        FullScreenOverlayMode.NONE -> {
-            targetRootView?.removeView(overlayView)
-            onOverlayReady()
-        }
+    overlayView.animateIn(durationIn) {
+        overlayView.animateOut(durationOut, onOverlayReady)
     }
 }
