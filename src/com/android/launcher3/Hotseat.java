@@ -106,7 +106,6 @@ public class Hotseat extends CellLayout implements Insettable {
         mQsb = LayoutInflater.from(context).inflate(layoutId, this, false);
         addView(mQsb);
 
-        setUpBackground();
     }
 
     private void setUpBackground() {
