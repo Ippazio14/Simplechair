@@ -184,10 +184,11 @@ fun FontSelection(
                         FontSelectionItem(
                             adapter = adapter,
                             family = family,
+                            onSelect = applyFont,
                             onDelete = {
                                 val selected = family.variants.any { it.value == adapter.state.value }
                                 if (selected) {
-                                    onSelect(FontCache.SystemFont("sans-serif"))
+                                    applyFont(FontCache.SystemFont("sans-serif"))
                                 }
                                 (family.default as? FontCache.TTFFont)?.delete()
                             },
@@ -246,7 +247,7 @@ private fun FontSelectionItem(
         endWidget = when {
             selected && family.variants.size > 1 -> {
                 {
-                    VariantDropdown(adapter = adapter, family = family)
+                    VariantDropdown(adapter = adapter, family = family, onSelect = onSelect)
                 }
             }
 
@@ -290,6 +291,7 @@ private fun removeFamilyPrefix(
 private fun VariantDropdown(
     adapter: PreferenceAdapter<FontCache.Font>,
     family: FontCache.Family,
+    onSelect: (FontCache.Font) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -333,7 +335,7 @@ private fun VariantDropdown(
             family.sortedVariants.forEach { font ->
                 DropdownMenuItem(
                     onClick = {
-                        adapter.onChange(font)
+                        onSelect(font)
                         showVariants = false
                     },
                     text = {
