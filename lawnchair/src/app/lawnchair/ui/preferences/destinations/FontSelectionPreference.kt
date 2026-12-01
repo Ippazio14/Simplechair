@@ -47,6 +47,7 @@ import app.lawnchair.font.googlefonts.GoogleFontsListing
 import app.lawnchair.preferences.BasePreferenceManager
 import app.lawnchair.preferences.PreferenceAdapter
 import app.lawnchair.preferences.getAdapter
+import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.ui.AndroidText
 import app.lawnchair.ui.OverflowMenu
 import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
@@ -68,6 +69,14 @@ fun FontSelection(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val prefs = preferenceManager()
+    val applyFont: (FontCache.Font) -> Unit = { font ->
+        prefs.fontWorkspace.set(font)
+        prefs.fontHeading.set(font)
+        prefs.fontHeadingMedium.set(font)
+        prefs.fontBody.set(font)
+        prefs.fontBodyMedium.set(font)
+    }
     val customFonts by remember { FontCache.INSTANCE.get(context).customFonts }.collectAsStateWithLifecycle(initialValue = emptyList())
     val items by produceState(initialValue = emptyList<FontCache.Family>()) {
         val list = mutableListOf<FontCache.Family>()
@@ -130,7 +139,7 @@ fun FontSelection(
             OverflowMenu {
                 DropdownMenuItem(
                     onClick = {
-                        fontPref.set(fontPref.defaultValue)
+                        applyFont(FontCache.SystemFont("sans-serif"))
                         hideMenu()
                     },
                     text = {
@@ -178,7 +187,7 @@ fun FontSelection(
                             onDelete = {
                                 val selected = family.variants.any { it.value == adapter.state.value }
                                 if (selected) {
-                                    fontPref.set(fontPref.defaultValue)
+                                    onSelect(FontCache.SystemFont("sans-serif"))
                                 }
                                 (family.default as? FontCache.TTFFont)?.delete()
                             },
@@ -196,6 +205,7 @@ fun FontSelection(
                 FontSelectionItem(
                     adapter = adapter,
                     family = family,
+                    onSelect = applyFont,
                 )
             }
         }
@@ -208,11 +218,12 @@ private fun FontSelectionItem(
     family: FontCache.Family,
     modifier: Modifier = Modifier,
     onDelete: (() -> Unit)? = null,
+    onSelect: (FontCache.Font) -> Unit,
 ) {
     val selected = family.variants.any { it.value == adapter.state.value }
     PreferenceTemplate(
         modifier = modifier
-            .clickable { adapter.onChange(family.default) },
+            .clickable { onSelect(family.default) },
         title = {
             Box(modifier = Modifier.height(52.dp)) {
                 Text(
