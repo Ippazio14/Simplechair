@@ -531,12 +531,6 @@ class PreferenceManager2 private constructor(private val context: Context) :
         onSet = { reloadHelper.recreate() },
     )
 
-    val enableMaterialUPopUp = preference(
-        key = booleanPreferencesKey(name = "enable_material_u_popup"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_material_u_popup),
-        onSet = { reloadHelper.recreate() },
-    )
-
     val twoLineAllApps = preference(
         key = booleanPreferencesKey(name = "two_line_all_apps"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_enable_two_line_allapps),

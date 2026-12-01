@@ -122,13 +122,6 @@ fun HomeScreenPreferences(
                 description = stringResource(id = R.string.show_dot_pagination_description),
             )
         }
-        PreferenceGroup(heading = stringResource(id = R.string.popup_menu)) {
-            SwitchPreference(
-                adapter = prefs2.enableMaterialUPopUp.getAdapter(),
-                label = stringResource(id = R.string.show_material_u_popup_label),
-                description = stringResource(id = R.string.show_material_u_popup_description),
-            )
-        }
         PreferenceGroup(heading = stringResource(id = R.string.status_bar_label)) {
             val showStatusBarAdapter = prefs2.showStatusBar.getAdapter()
             SwitchPreference(
@@ -205,4 +198,3 @@ fun HomeScreenPreferences(
         }
     }
 }
-
