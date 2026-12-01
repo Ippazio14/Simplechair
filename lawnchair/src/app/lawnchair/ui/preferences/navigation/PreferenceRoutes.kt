@@ -32,6 +32,9 @@ data object Dummy : PreferenceRootRoute
 
 // Top-level destinations
 @Serializable
+data object Smartspace : PreferenceRootRoute
+
+@Serializable
 data object General : PreferenceRootRoute
 
 @Serializable
