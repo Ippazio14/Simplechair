@@ -153,8 +153,7 @@ class NovaBackupConverter(
             val novaDbFile = File(tempDir, NOVA_DB)
             require(novaDbFile.exists()) { "Missing $NOVA_DB" }
 
-            val smartspaceEnabled = PreferenceManager2.getInstance(context)
-                .enableSmartspace.firstBlocking()
+            val smartspaceEnabled = false
 
             val stagedDbFile = File(tempDir, NOVA_WORKSPACE_DB)
             val importedDeepShortcuts = createRestoredDb(novaDbFile, stagedDbFile, info, smartspaceEnabled)
