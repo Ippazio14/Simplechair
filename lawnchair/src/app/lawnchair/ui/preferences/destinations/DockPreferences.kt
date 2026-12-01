@@ -75,7 +75,6 @@ fun DockPreferences(modifier: Modifier = Modifier) {
                     HotseatBackgroundSettings(prefs, prefs2)
                 }
             }
-            SearchBarPreference(SearchRoute.DOCK_SEARCH)
             PreferenceGroup(heading = stringResource(id = R.string.grid)) {
                 GridSettings(prefs, prefs2)
             }
