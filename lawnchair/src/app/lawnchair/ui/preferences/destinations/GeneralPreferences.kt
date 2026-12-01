@@ -20,9 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.asState
 import app.lawnchair.preferences2.preferenceManager2
 import app.lawnchair.ui.preferences.LocalIsExpandedScreen
 import app.lawnchair.ui.preferences.components.FontPreference
@@ -30,12 +28,16 @@ import app.lawnchair.ui.preferences.components.NavigationActionPreference
 import app.lawnchair.ui.preferences.components.ThemePreference
 import app.lawnchair.ui.preferences.components.colorpreference.ColorPreference
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
+import app.lawnchair.preferences.PreferenceAdapter
+import app.lawnchair.preferences.getAdapter
+import app.lawnchair.theme.color.ColorOption
+import app.lawnchair.theme.color.ColorStyle
+import app.lawnchair.ui.preferences.components.controls.ListPreference
+import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
 import app.lawnchair.ui.preferences.navigation.GeneralIconPack
 import com.android.launcher3.R
-import com.android.launcher3.Utilities
 
 @Composable
 fun GeneralPreferences() {
@@ -71,15 +73,31 @@ fun GeneralPreferences() {
         PreferenceGroup(heading = stringResource(id = R.string.colors)) {
             ThemePreference()
             ColorPreference(preference = prefs2.accentColor)
-            if (Utilities.ATLEAST_S && prefs2.accentColor.getAdapter().state.value == ColorOption.SystemAccent) {
-                if (!Utilities.ATLEAST_S) {
-                    ColorStylePreference(prefs2.colorStyle.getAdapter())
-                }
-            } else {
-                ColorStylePreference(prefs2.colorStyle.getAdapter())
-            }
+            ColorStylePreference(prefs2.colorStyle.getAdapter())
         }
 
 
     }
+}
+
+@Composable
+private fun ColorStylePreference(
+    adapter: PreferenceAdapter<ColorStyle>,
+    modifier: Modifier = Modifier,
+) {
+    val entries = androidx.compose.runtime.remember {
+        ColorStyle.values().map { mode ->
+            ListPreferenceEntry(
+                value = mode,
+                label = { stringResource(id = mode.nameResourceId) },
+            )
+        }
+    }
+
+    ListPreference(
+        adapter = adapter,
+        entries = entries,
+        label = stringResource(id = R.string.color_style_label),
+        modifier = modifier,
+    )
 }
