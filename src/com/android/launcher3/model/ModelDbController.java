@@ -87,7 +87,7 @@ import org.xmlpull.v1.XmlPullParser;
 import java.io.InputStream;
 import java.io.StringReader;
 
-import app.lawnchair.R;
+import com.android.launcher3.R;
 import app.lawnchair.smartspace.SmartspaceAppWidgetProvider;
 import app.lawnchair.LawnchairApp;
 import app.lawnchair.LawnchairAppKt;
