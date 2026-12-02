@@ -50,7 +50,6 @@ import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
 import com.android.launcher3.R
 
-
 @Composable
 fun DockPreferences(modifier: Modifier = Modifier) {
     val prefs = preferenceManager()
