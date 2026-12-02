@@ -682,6 +682,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
     )
 
     init {
+        if (rememberPosition.firstBlocking()) rememberPosition.setBlocking(false)
         initializeIconShape(iconShape.firstBlocking())
         iconShape.get()
             .drop(1)
