@@ -32,6 +32,8 @@ import static com.android.launcher3.provider.LauncherDbUtils.tableExists;
 
 import android.app.blob.BlobHandle;
 import android.app.blob.BlobStoreManager;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -87,6 +89,7 @@ import org.xmlpull.v1.XmlPullParser;
 import java.io.InputStream;
 import java.io.StringReader;
 
+import app.lawnchair.smartspace.SmartspaceAppWidgetProvider;
 import app.lawnchair.LawnchairApp;
 import app.lawnchair.LawnchairAppKt;
 
@@ -499,6 +502,8 @@ public class ModelDbController {
             LawnchairAppKt.getLawnchairApp(mContext).cleanUpDatabases();
         }
 
+        removeAutomaticSmartspaceWidget();
+
         if (LauncherPrefs.get(mContext).get(getEmptyDbCreatedKey())) {
             Log.d(TAG, "loading default workspace");
 
@@ -546,6 +551,33 @@ public class ModelDbController {
         // If that database has no Hotseat items, seed the Dock independently of the
         // first-install workspace layout.
         ensureDefaultHotseatFavorites();
+    }
+
+    private void removeAutomaticSmartspaceWidget() {
+        SQLiteDatabase db = mOpenHelper.getWritableDatabase();
+        String provider = SmartspaceAppWidgetProvider.componentName.flattenToString();
+        String selection = Favorites.APPWIDGET_PROVIDER + " = ?";
+        String[] selectionArgs = new String[] { provider };
+
+        try (Cursor cursor = db.query(
+                TABLE_NAME,
+                new String[] { Favorites.APPWIDGET_ID },
+                selection,
+                selectionArgs,
+                null, null, null)) {
+            AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(mContext);
+            while (cursor.moveToNext()) {
+                int appWidgetId = cursor.getInt(0);
+                if (appWidgetId >= 0) {
+                    appWidgetManager.deleteAppWidgetId(appWidgetId);
+                }
+            }
+        }
+
+        int removed = db.delete(TABLE_NAME, selection, selectionArgs);
+        if (removed > 0) {
+            Log.i(TAG, "Removed " + removed + " saved automatic Smartspace widget(s)");
+        }
     }
 
     private void ensureDefaultHotseatFavorites() {
