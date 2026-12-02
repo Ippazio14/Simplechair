@@ -32,7 +32,6 @@ import static com.android.launcher3.provider.LauncherDbUtils.tableExists;
 
 import android.app.blob.BlobHandle;
 import android.app.blob.BlobStoreManager;
-import android.appwidget.AppWidgetManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -88,6 +87,7 @@ import org.xmlpull.v1.XmlPullParser;
 import java.io.InputStream;
 import java.io.StringReader;
 
+import app.lawnchair.R;
 import app.lawnchair.smartspace.SmartspaceAppWidgetProvider;
 import app.lawnchair.LawnchairApp;
 import app.lawnchair.LawnchairAppKt;
@@ -558,21 +558,8 @@ public class ModelDbController {
         String selection = Favorites.APPWIDGET_PROVIDER + " = ?";
         String[] selectionArgs = new String[] { provider };
 
-        try (Cursor cursor = db.query(
-                TABLE_NAME,
-                new String[] { Favorites.APPWIDGET_ID },
-                selection,
-                selectionArgs,
-                null, null, null)) {
-            AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(mContext);
-            while (cursor.moveToNext()) {
-                int appWidgetId = cursor.getInt(0);
-                if (appWidgetId >= 0) {
-                    appWidgetManager.deleteAppWidgetId(appWidgetId);
-                }
-            }
-        }
-
+        // Remove the launcher database entry. The widget host owns widget-ID
+        // lifecycle; this controller only removes the stale launcher item.
         int removed = db.delete(TABLE_NAME, selection, selectionArgs);
         if (removed > 0) {
             Log.i(TAG, "Removed " + removed + " saved automatic Smartspace widget(s)");
