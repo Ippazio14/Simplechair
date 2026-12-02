@@ -103,8 +103,9 @@ public class Hotseat extends CellLayout implements Insettable {
         }
         int layoutId = hotseatMode.getLayoutResourceId();
 
+        // Do not attach the search widget to the Hotseat. Dock shortcuts are
+        // managed by Workspace/ModelWriter and remain fully functional.
         mQsb = LayoutInflater.from(context).inflate(layoutId, this, false);
-        addView(mQsb);
 
     }
 
