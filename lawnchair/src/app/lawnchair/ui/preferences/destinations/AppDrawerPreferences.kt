@@ -57,7 +57,7 @@ fun AppDrawerPreferences(
         ExpandAndShrink(visible = prefs.drawerList.getAdapter().state.value) {
             AppDrawerFolderPreferenceItem()
         }
-        PreferenceGroup(heading = stringResource(id = R.string.general_label)) {
+        PreferenceGroup {
             val hiddenApps = prefs2.hiddenApps.getAdapter().state.value
             NavigationActionPreference(
                 label = stringResource(id = R.string.hidden_apps_label),
@@ -66,7 +66,7 @@ fun AppDrawerPreferences(
             )
             SuggestionsPreference()
         }
-        PreferenceGroup(heading = stringResource(R.string.style)) {
+        PreferenceGroup {
             ColorPreference(preference = prefs2.appDrawerBackgroundColor)
             SliderPreference(
                 label = stringResource(id = R.string.background_opacity),
@@ -74,10 +74,6 @@ fun AppDrawerPreferences(
                 step = 0.1f,
                 valueRange = 0F..1F,
                 showAsPercentage = true,
-            )
-            SwitchPreference(
-                label = stringResource(id = R.string.pref_all_apps_search_bar_background),
-                adapter = prefs2.appDrawerSearchBarBackground.getAdapter(),
             )
         }
         PreferenceGroup(heading = stringResource(id = R.string.grid)) {
@@ -131,17 +127,7 @@ fun AppDrawerPreferences(
                 }
             }
         }
-        PreferenceGroup(heading = stringResource(id = R.string.advanced)) {
-            SwitchPreference(
-                label = stringResource(id = R.string.pref_all_apps_bulk_icon_loading_title),
-                description = stringResource(id = R.string.pref_all_apps_bulk_icon_loading_description),
-                adapter = prefs.allAppBulkIconLoading.getAdapter(),
-            )
-            SwitchPreference(
-                label = stringResource(id = R.string.pref_all_apps_remember_position_title),
-                description = stringResource(id = R.string.pref_all_apps_remember_position_description),
-                adapter = prefs2.rememberPosition.getAdapter(),
-            )
+        PreferenceGroup {
             SwitchPreference(
                 label = stringResource(id = R.string.pref_all_apps_show_scrollbar_title),
                 adapter = prefs2.showScrollbar.getAdapter(),
