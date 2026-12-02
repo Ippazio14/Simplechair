@@ -541,6 +541,36 @@ public class ModelDbController {
                 widgetHolder.destroy();
             }
         }
+
+        // A restored launcher database can exist even after the app is reinstalled.
+        // If that database has no Hotseat items, seed the Dock independently of the
+        // first-install workspace layout.
+        ensureDefaultHotseatFavorites();
+    }
+
+    private void ensureDefaultHotseatFavorites() {
+        SQLiteDatabase db = mOpenHelper.getWritableDatabase();
+        try (Cursor cursor = db.query(
+                TABLE_NAME,
+                new String[] { _ID },
+                CONTAINER + " = ?",
+                new String[] { Integer.toString(Favorites.CONTAINER_HOTSEAT) },
+                null, null, null)) {
+            if (cursor.moveToFirst()) {
+                return;
+            }
+        }
+
+        LauncherWidgetHolder widgetHolder = mOpenHelper.newLauncherWidgetHolder();
+        try {
+            DefaultLayoutParser dockLoader = new DefaultLayoutParser(
+                    mContext, widgetHolder, mOpenHelper, mContext.getResources(),
+                    R.xml.default_hotseat);
+            int added = mOpenHelper.loadFavorites(db, dockLoader);
+            Log.i(TAG, "Seeded empty Hotseat with " + added + " default Dock items");
+        } finally {
+            widgetHolder.destroy();
+        }
     }
 
     /**
