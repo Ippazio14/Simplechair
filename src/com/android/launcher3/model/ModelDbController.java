@@ -33,7 +33,6 @@ import static com.android.launcher3.provider.LauncherDbUtils.tableExists;
 import android.app.blob.BlobHandle;
 import android.app.blob.BlobStoreManager;
 import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
