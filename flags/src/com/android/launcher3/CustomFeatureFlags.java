@@ -167,8 +167,7 @@ public class CustomFeatureFlags implements FeatureFlags {
 
     @Override
     public boolean enableSmartspaceAsAWidget() {
-        return getValue(Flags.FLAG_ENABLE_SMARTSPACE_AS_A_WIDGET,
-                FeatureFlags::enableSmartspaceAsAWidget);
+        return false;
     }
 
     @Override
