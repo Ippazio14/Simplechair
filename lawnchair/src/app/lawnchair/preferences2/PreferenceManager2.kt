@@ -347,7 +347,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val enableSmartspaceCalendarSelection = preference(
         key = booleanPreferencesKey(name = "enable_smartspace_calendar_selection"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_smartspace_calendar_selection),
+        defaultValue = false,
     )
 
     val autoShowKeyboardInDrawer = preference(
@@ -521,7 +521,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val enableSmartspace = preference(
         key = booleanPreferencesKey(name = "enable_smartspace"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_smartspace),
+        defaultValue = false,
         onSet = { reloadHelper.restart() },
     )
 
@@ -579,27 +579,27 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val smartspaceAagWidget = preference(
         key = booleanPreferencesKey("enable_smartspace_aag_widget"),
-        defaultValue = true,
+        defaultValue = false,
     )
 
     val smartspaceBatteryStatus = preference(
         key = booleanPreferencesKey("enable_smartspace_battery_status"),
-        defaultValue = true,
+        defaultValue = false,
     )
 
     val smartspaceNowPlaying = preference(
         key = booleanPreferencesKey("enable_smartspace_now_playing"),
-        defaultValue = true,
+        defaultValue = false,
     )
 
     val smartspaceShowDate = preference(
         key = booleanPreferencesKey("smartspace_show_date"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_smartspace_show_date),
+        defaultValue = false,
     )
 
     val smartspaceShowTime = preference(
         key = booleanPreferencesKey("smartspace_show_time"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_smartspace_show_time),
+        defaultValue = false,
     )
 
     val smartspaceTimeFormat = preference(
@@ -618,7 +618,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val smartspacerMaxCount = preference(
         key = intPreferencesKey(name = "smartspace_max_count"),
-        defaultValue = 5,
+        defaultValue = 0,
         onSet = { reloadHelper.recreate() },
     )
 
@@ -681,8 +681,10 @@ class PreferenceManager2 private constructor(private val context: Context) :
         save = kotlinxJson::encodeToString,
     )
 
-    init {
+
+init {
         if (rememberPosition.firstBlocking()) rememberPosition.setBlocking(false)
+        if (enableSmartspace.firstBlocking()) enableSmartspace.setBlocking(false)
         initializeIconShape(iconShape.firstBlocking())
         iconShape.get()
             .drop(1)
@@ -694,6 +696,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
             }
             .launchIn(scope)
     }
+
 
     suspend fun setGestureForApp(
         key: ComponentKey,
