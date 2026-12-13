@@ -292,11 +292,6 @@ class ModelCallbacks(private var launcher: Launcher) : BgDataModel.Callbacks {
     }
 
     override fun bindSmartspaceWidget() {
-        val cl: CellLayout? =
-            launcher.workspace.getScreenWithId(WorkspaceLayoutManager.FIRST_SCREEN_ID)
-        val spanX = InvariantDeviceProfile.INSTANCE.get(launcher).numSearchContainerColumns
-
-        if (cl?.isRegionVacant(0, 0, spanX, 1) != true) {
             return
         }
 
