@@ -306,7 +306,7 @@ public class ModelDbController {
     /**
      * Migrates the DB if needed, and returns false if the migration failed
      * and DB needs to be cleared.
-     * 
+     *
      * @return true if migration was success or ignored, false if migration failed
      *         and the DB should be reset.
      */
@@ -350,7 +350,7 @@ public class ModelDbController {
     /**
      * In case of migration failure, report metrics for the count of each itemType
      * in the DB.
-     * 
+     *
      * @param restoreEventLogger logger used to report Launcher restore metrics
      */
     private void sendMetricsForFailedMigration(LauncherRestoreEventLogger restoreEventLogger,
@@ -385,7 +385,7 @@ public class ModelDbController {
 
     /**
      * Deletes any empty folder from the DB.
-     * 
+     *
      * @return Ids of deleted folders.
      */
     @WorkerThread
@@ -417,7 +417,7 @@ public class ModelDbController {
 
     /**
      * Deletes any app pair that doesn't contain 2 member apps from the DB.
-     * 
+     *
      * @return Ids of deleted app pairs.
      */
     @WorkerThread
@@ -450,7 +450,7 @@ public class ModelDbController {
 
     /**
      * Deletes any app with a container id that doesn't exist.
-     * 
+     *
      * @return Ids of deleted apps.
      */
     @WorkerThread
@@ -699,4 +699,4 @@ public class ModelDbController {
     public long getSerialNumberForUser(UserHandle user) {
         return UserCache.INSTANCE.get(mContext).getSerialNumberForUser(user);
     }
-}
+                }
