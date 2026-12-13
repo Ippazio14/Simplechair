@@ -292,27 +292,7 @@ class ModelCallbacks(private var launcher: Launcher) : BgDataModel.Callbacks {
     }
 
     override fun bindSmartspaceWidget() {
-            return
-        }
-
-        val widgetsListBaseEntry: WidgetsListBaseEntry =
-            launcher.popupDataProvider.allWidgets.firstOrNull { item: WidgetsListBaseEntry ->
-                item.mPkgItem.packageName == BuildConfig.APPLICATION_ID
-            } ?: return
-
-        val info =
-            PendingAddWidgetInfo(
-                widgetsListBaseEntry.mWidgets[0].widgetInfo,
-                LauncherSettings.Favorites.CONTAINER_DESKTOP
-            )
-        launcher.addPendingItem(
-            info,
-            info.container,
-            WorkspaceLayoutManager.FIRST_SCREEN_ID,
-            intArrayOf(0, 0),
-            info.spanX,
-            info.spanY
-        )
+        return
     }
 
     override fun bindScreens(orderedScreenIds: LIntArray) {
