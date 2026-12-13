@@ -20,7 +20,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@id/search_container_workspace"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     android:layout_gravity="center_vertical"
     android:layout_height="0dp"
     android:visibility="gone"
