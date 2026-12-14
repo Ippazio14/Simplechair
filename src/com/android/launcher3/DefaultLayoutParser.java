@@ -257,6 +257,9 @@ public class DefaultLayoutParser extends AutoInstallsLayout {
 
         @Override
         protected int verifyAndInsert(ComponentName cn, Bundle extras) {
+            if (!BuildConfigs.WIDGETS_ENABLED) {
+                return -1;
+            }
             try {
                 mPackageManager.getReceiverInfo(cn, 0);
             } catch (Exception e) {

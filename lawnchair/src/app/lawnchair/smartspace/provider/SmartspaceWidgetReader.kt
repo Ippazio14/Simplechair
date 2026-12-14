@@ -21,6 +21,7 @@ import app.lawnchair.smartspace.model.SmartspaceScores
 import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.util.Temperature
 import app.lawnchair.util.pendingIntent
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.R
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -42,8 +43,8 @@ class SmartspaceWidgetReader(context: Context) :
         val appWidgetManager = AppWidgetManager.getInstance(context)
         val provider = appWidgetManager.getInstalledProvidersForPackage(GSA_PACKAGE, null)
             .firstOrNull { it.provider.className == WIDGET_CLASS_NAME }
-        isAvailable = provider != null
-        widget = provider?.let {
+        isAvailable = BuildConfigs.WIDGETS_ENABLED && provider != null
+        widget = provider?.takeIf { BuildConfigs.WIDGETS_ENABLED }?.let {
             val widgetsManager = HeadlessWidgetsManager.INSTANCE.get(context)
             widgetsManager.getWidget(provider, "smartspaceWidgetId")
         }

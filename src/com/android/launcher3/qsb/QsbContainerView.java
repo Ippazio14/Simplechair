@@ -22,6 +22,7 @@ import static android.appwidget.AppWidgetManager.ACTION_APPWIDGET_BIND;
 import static android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID;
 import static android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_PROVIDER;
 
+import static com.android.launcher3.BuildConfigs.WIDGETS_ENABLED;
 import static com.android.launcher3.Utilities.SHOULD_SHOW_FIRST_PAGE_WIDGET;
 
 import android.app.Activity;
@@ -200,7 +201,7 @@ public class QsbContainerView extends FrameLayout {
 
             mWrapper = createWrapper(getContext());
             // Only add the view when enabled
-            if (isQsbEnabled()) {
+            if (WIDGETS_ENABLED && isQsbEnabled()) {
                 mQsbWidgetHost.startListening();
                 mWrapper.addView(createQsb(mWrapper));
             }
@@ -297,7 +298,7 @@ public class QsbContainerView extends FrameLayout {
 
         private void rebindFragment() {
             // Exit if the embedded qsb is disabled
-            if (!isQsbEnabled()) {
+            if (!WIDGETS_ENABLED || !isQsbEnabled()) {
                 return;
             }
 

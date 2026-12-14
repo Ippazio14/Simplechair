@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import androidx.core.content.edit
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable
@@ -101,6 +102,8 @@ class HeadlessWidgetsManager(private val context: Context) : SafeCloseable {
         }
 
         fun bind() {
+            if (!BuildConfigs.WIDGETS_ENABLED) return
+
             if (!isBound) {
                 if (widgetId > -1) {
                     host.deleteAppWidgetId(widgetId)

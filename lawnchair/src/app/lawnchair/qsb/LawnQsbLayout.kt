@@ -34,6 +34,7 @@ import app.lawnchair.util.pendingIntent
 import app.lawnchair.util.repeatOnAttached
 import app.lawnchair.util.viewAttachedScope
 import com.android.launcher3.BaseActivity
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.DeviceProfile
 import com.android.launcher3.R
 import com.android.launcher3.qsb.QsbContainerView
@@ -117,7 +118,7 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
                 }
             }
         }
-        if (searchProvider == Google) {
+        if (BuildConfigs.WIDGETS_ENABLED && searchProvider == Google) {
             repeatOnAttached {
                 val forceWebsite = preferenceManager2.hotseatQsbForceWebsite.get()
                 forceWebsite

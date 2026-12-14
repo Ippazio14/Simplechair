@@ -2,6 +2,7 @@ package app.lawnchair.ui.popup
 
 import android.view.View
 import app.lawnchair.preferences2.PreferenceManager2
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
@@ -39,20 +40,25 @@ object LauncherOptionsPopup {
             ),
             OptionItem(
                 target,
-                R.string.widget_button_text,
-                R.drawable.ic_widget,
-                LauncherEvent.LAUNCHER_WIDGETSTRAY_BUTTON_TAP_OR_LONGPRESS,
-                onStartWidgetsMenu,
-            ),
-            OptionItem(
-                target,
                 R.string.settings_button_text,
                 R.drawable.ic_home_screen,
                 LauncherEvent.LAUNCHER_SETTINGS_BUTTON_TAP_OR_LONGPRESS,
                 onStartHomeSettings,
             ),
         ).apply {
-            if (lockHomeScreen) removeAt(1)
+            if (BuildConfigs.WIDGETS_ENABLED) {
+                add(
+                    1,
+                    OptionItem(
+                        target,
+                        R.string.widget_button_text,
+                        R.drawable.ic_widget,
+                        LauncherEvent.LAUNCHER_WIDGETSTRAY_BUTTON_TAP_OR_LONGPRESS,
+                        onStartWidgetsMenu,
+                    ),
+                )
+            }
+            if (lockHomeScreen && BuildConfigs.WIDGETS_ENABLED) removeAt(1)
         }
     }
 }

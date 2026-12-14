@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.util;
 
+import static com.android.launcher3.BuildConfigs.WIDGETS_ENABLED;
 import static com.android.launcher3.LauncherState.ALL_APPS;
 import static com.android.launcher3.LauncherState.NORMAL;
 import static com.android.launcher3.LauncherState.OVERVIEW;
@@ -88,7 +89,7 @@ public class KeyboardShortcutsDelegate {
                     }
                     break;
                 case KeyEvent.KEYCODE_W:
-                    if (mLauncher.isInState(NORMAL)) {
+                    if (WIDGETS_ENABLED && mLauncher.isInState(NORMAL)) {
                         OptionsPopupView.openWidgets(mLauncher);
                         return true;
                     }

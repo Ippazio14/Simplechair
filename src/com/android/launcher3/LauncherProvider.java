@@ -16,6 +16,7 @@
 
 package com.android.launcher3;
 
+import static com.android.launcher3.BuildConfigs.WIDGETS_ENABLED;
 import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
 
@@ -103,6 +104,9 @@ public class LauncherProvider extends ContentProvider {
             if (itemType != null
                     && itemType.intValue() == Favorites.ITEM_TYPE_APPWIDGET
                     && !values.containsKey(Favorites.APPWIDGET_ID)) {
+                if (!WIDGETS_ENABLED) {
+                    return 0;
+                }
 
                 ComponentName cn = ComponentName.unflattenFromString(
                         values.getAsString(Favorites.APPWIDGET_PROVIDER));
