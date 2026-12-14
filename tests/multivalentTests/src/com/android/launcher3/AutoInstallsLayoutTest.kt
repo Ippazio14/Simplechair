@@ -138,6 +138,30 @@ class AutoInstallsLayoutTest {
     }
 
     @Test
+    fun search_widget_is_not_added_from_auto_install_layout() {
+        val xml = """
+            <workspace>
+                <searchwidget container="-100" screen="0" x="0" y="0" spanX="4" spanY="1">
+                    <extra key="example" value="example" />
+                </searchwidget>
+                <appicon container="-100" screen="0" x="1" y="0"
+                    packageName="p1" className="c1" />
+            </workspace>
+        """.trimIndent()
+        AutoInstallsLayout(
+            targetContext,
+            widgetHolder,
+            callback,
+            SourceResources.wrap(targetContext.resources),
+            { Xml.newPullParser().also { it.setInput(StringReader(xml)) } },
+            TAG_WORKSPACE
+        ).loadLayout(db)
+
+        assertThat(callback.items).hasSize(1)
+        assertThat(callback.items[0][ITEM_TYPE]).isEqualTo(ITEM_TYPE_APPLICATION)
+    }
+
+    @Test
     fun items_added_to_folder() {
         LauncherLayoutBuilder()
             .atHotseat(1)

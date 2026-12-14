@@ -65,6 +65,9 @@ public final class FeatureFlags {
          */
         @Deprecated
         public static boolean topQsbOnFirstScreenEnabled(Context context) {
+                if (!BuildConfigs.QSB_ON_FIRST_SCREEN) {
+                        return false;
+                }
                 PreferenceManager2 preferenceManager2 = PreferenceManager2.getInstance(context);
                 return PreferenceExtensionsKt.firstBlocking(preferenceManager2.getEnableSmartspace());
         }
