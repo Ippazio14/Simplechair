@@ -2,6 +2,15 @@ name: Build SimpleChair
 
 on:
   workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Tipo di build da generare"
+        required: true
+        default: "debug"
+        type: choice
+        options:
+          - debug
+          - release
 
 jobs:
   build-and-release:
@@ -42,7 +51,13 @@ jobs:
           } > keystore.properties
 
       - name: Build APK
-        run: ./gradlew assembleLawnWithQuickstepNightlyRelease
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.build_type }}" = "debug" ]; then
+            ./gradlew assembleLawnWithQuickstepNightlyDebug
+          else
+            ./gradlew assembleLawnWithQuickstepNightlyRelease
+          fi
 
       - name: Clean up signing files
         if: always()
@@ -50,15 +65,16 @@ jobs:
 
       - name: Prepare APK for Release
         run: |
+          set -euo pipefail
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-          APK_NAME="SimpleChair-${{ github.ref_name }}-build${{ github.run_number }}-${SHORT_SHA}.apk"
-          mv build/outputs/apk/lawnWithQuickstepNightly/release/*.apk "./$APK_NAME"
+          APK_NAME="SimpleChair-${{ github.ref_name }}-${{ inputs.build_type }}-build${{ github.run_number }}-${SHORT_SHA}.apk"
+          mv "build/outputs/apk/lawnWithQuickstepNightly/${{ inputs.build_type }}/"*.apk "./$APK_NAME"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v6
         with:
-          name: SimpleChair-release
+          name: SimpleChair-${{ inputs.build_type }}
           path: ${{ env.APK_NAME }}
 
       - name: Publish GitHub Release
@@ -66,4 +82,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "latest-apk" && gh release delete "latest-apk" -y --cleanup-tag || true
-          gh release create "latest-apk" "./$APK_NAME" -t "SimpleChair (${{ github.ref_name }})" --generate-notes
+          gh release create "latest-apk" "./$APK_NAME" -t "SimpleChair (${{ github.ref_name }} - ${{ inputs.build_type }})" --generate-notes
