@@ -28,6 +28,7 @@ import android.os.UserHandle
 import android.platform.test.annotations.EnableFlags
 import android.util.LongSparseArray
 import com.android.dx.mockito.inline.extended.ExtendedMockito
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.Flags.FLAG_ENABLE_SUPPORT_FOR_ARCHIVING
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherSettings.Favorites
@@ -620,6 +621,26 @@ class WorkspaceItemProcessorTest {
 
         // Then
         verify(mockCursor).checkAndAddItem(any(), any())
+    }
+
+    @Test
+    fun `When first-screen QSB is disabled then remove stored search widget`() {
+        assertThat(BuildConfigs.QSB_ON_FIRST_SCREEN).isFalse()
+
+        mockCursor.apply {
+            itemType = ITEM_TYPE_APPWIDGET
+            whenever(options).thenReturn(LauncherAppWidgetInfo.OPTION_SEARCH_WIDGET)
+        }
+        itemProcessorUnderTest = createWorkspaceItemProcessorUnderTest()
+
+        itemProcessorUnderTest.processItem()
+
+        verify(mockCursor)
+            .markDeleted(
+                "processWidget: Removing search widget because first-screen QSB is disabled: id=1",
+                LauncherRestoreEventLogger.RestoreError.INVALID_LOCATION
+            )
+        verify(mockWidgetInflater, times(0)).inflateAppWidget(any())
     }
 
     @Test

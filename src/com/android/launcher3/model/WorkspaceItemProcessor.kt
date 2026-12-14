@@ -26,6 +26,7 @@ import android.graphics.Point
 import android.text.TextUtils
 import android.util.Log
 import android.util.LongSparseArray
+import com.android.launcher3.BuildConfigs
 import com.android.launcher3.Flags
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherAppState
@@ -434,6 +435,16 @@ class WorkspaceItemProcessor(
      * widgets, installing / restoring widgets are treated differently, etc.
      */
     private fun processWidget() {
+        if (
+            !BuildConfigs.QSB_ON_FIRST_SCREEN &&
+                (c.options and LauncherAppWidgetInfo.OPTION_SEARCH_WIDGET) != 0
+        ) {
+            c.markDeleted(
+                "processWidget: Removing search widget because first-screen QSB is disabled: id=${c.id}",
+                RestoreError.INVALID_LOCATION
+            )
+            return
+        }
         val component = ComponentName.unflattenFromString(c.appWidgetProvider)!!
         val appWidgetInfo = LauncherAppWidgetInfo(c.appWidgetId, component)
         c.applyCommonProperties(appWidgetInfo)
