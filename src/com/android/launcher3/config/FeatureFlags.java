@@ -24,6 +24,7 @@ import android.content.res.Resources;
 
 import androidx.annotation.VisibleForTesting;
 
+import com.android.launcher3.BuildConfigs;
 import com.android.launcher3.Utilities;
 import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 
